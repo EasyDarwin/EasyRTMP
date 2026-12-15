@@ -1,5 +1,5 @@
-/*
-	Copyright (c) 2012-2024 EasyDarwin.ORG.  All rights reserved.
+ï»¿/*
+	Copyright (c) 2013-2026 EasyDarwin.ORG.  All rights reserved.
 	Github: https://github.com/EasyDarwin
 	WEChat: EasyDarwin
 	Website: http://www.easydarwin.org
@@ -17,12 +17,12 @@
 #define Easy_APICALL 
 #endif
 
-#define	libEasyRTMP_PROG_NAME	"libEasyRTMP v3.0.24.1205"
+#define	libEasyRTMP_PROG_NAME	"libEasyRTMP v3.0.26.1215"
 
 //#ifdef _WIN32
 //#include <stdio.h>
 ////#include <tchar.h>
-//// Windows Í·ÎÄ¼ş:
+//// Windows å¤´æ–‡ä»¶:
 //
 ////#include <windows.h>
 ////#include <time.h>
@@ -35,23 +35,23 @@
 //#endif /* _MSC_VER>=1900 */
 //#endif
 
-/* ÍÆËÍÊÂ¼şÀàĞÍ¶¨Òå */
+/* æ¨é€äº‹ä»¶ç±»å‹å®šä¹‰ */
 typedef enum __EASY_RTMP_STATE_T
 {
-    EASY_RTMP_STATE_CONNECTING   =   1,     /* Á¬½ÓÖĞ */
-    EASY_RTMP_STATE_CONNECTED,              /* Á¬½Ó³É¹¦ */
-    EASY_RTMP_STATE_CONNECT_FAILED,         /* Á¬½ÓÊ§°Ü */
-    EASY_RTMP_STATE_CONNECT_ABORT,          /* Á¬½ÓÒì³£ÖĞ¶Ï */
-    EASY_RTMP_STATE_PUSHING,                /* ÍÆÁ÷ÖĞ */
-    EASY_RTMP_STATE_DISCONNECTED,           /* ¶Ï¿ªÁ¬½Ó */
+    EASY_RTMP_STATE_CONNECTING   =   1,     /* è¿æ¥ä¸­ */
+    EASY_RTMP_STATE_CONNECTED,              /* è¿æ¥æˆåŠŸ */
+    EASY_RTMP_STATE_CONNECT_FAILED,         /* è¿æ¥å¤±è´¥ */
+    EASY_RTMP_STATE_CONNECT_ABORT,          /* è¿æ¥å¼‚å¸¸ä¸­æ–­ */
+    EASY_RTMP_STATE_PUSHING,                /* æ¨æµä¸­ */
+    EASY_RTMP_STATE_DISCONNECTED,           /* æ–­å¼€è¿æ¥ */
     EASY_RTMP_STATE_ERROR
 } EASY_RTMP_STATE_T;
 
 /*
 	_frameType:		EASY_SDK_VIDEO_FRAME_FLAG/EASY_SDK_AUDIO_FRAME_FLAG/EASY_SDK_EVENT_FRAME_FLAG/...	
-	_pBuf:			»Øµ÷µÄÊı¾İ²¿·Ö£¬¾ßÌåÓÃ·¨¿´Demo
-	_frameInfo:		Ö¡½á¹¹Êı¾İ
-	_userPtr:		ÓÃ»§×Ô¶¨ÒåÊı¾İ
+	_pBuf:			å›è°ƒçš„æ•°æ®éƒ¨åˆ†ï¼Œå…·ä½“ç”¨æ³•çœ‹Demo
+	_frameInfo:		å¸§ç»“æ„æ•°æ®
+	_userPtr:		ç”¨æˆ·è‡ªå®šä¹‰æ•°æ®
 */
 typedef int (*EasyRTMPCallBack)(int _frameType, char *pBuf, EASY_RTMP_STATE_T _state, void *_userPtr);
 
@@ -59,28 +59,30 @@ typedef int (*EasyRTMPCallBack)(int _frameType, char *pBuf, EASY_RTMP_STATE_T _s
 extern "C" 
 {
 #endif
-	/* ´´½¨RTMPÍÆËÍSession ·µ»ØÍÆËÍ¾ä±ú */
+	EasyRTMP_API Easy_I32 Easy_APICALL EasyRTMP_GetVersion(char* version);
+
+	/* åˆ›å»ºRTMPæ¨é€Session è¿”å›æ¨é€å¥æŸ„ */
 	EasyRTMP_API Easy_Handle Easy_APICALL EasyRTMP_Create(void);
 
-	/* ÉèÖÃÊı¾İ»Øµ÷ */
+	/* è®¾ç½®æ•°æ®å›è°ƒ */
 	EasyRTMP_API Easy_I32 Easy_APICALL EasyRTMP_SetCallback(Easy_Handle handle, EasyRTMPCallBack _callback, void * _userptr);
 
-	/*ĞÂÔö½Ó¿Ú ´´½¨RTMPÍÆËÍµÄ²ÎÊıĞÅÏ¢ */
+	/*æ–°å¢æ¥å£ åˆ›å»ºRTMPæ¨é€çš„å‚æ•°ä¿¡æ¯ */
 	EasyRTMP_API Easy_I32 Easy_APICALL EasyRTMP_Init(Easy_Handle handle, const char *url, EASY_MEDIA_INFO_T*  pstruStreamInfo, Easy_U32 bufferKSize);
 
-	/* ´´½¨RTMPÍÆËÍµÄ²ÎÊıĞÅÏ¢ */
+	/* åˆ›å»ºRTMPæ¨é€çš„å‚æ•°ä¿¡æ¯ */
 	EasyRTMP_API Easy_I32 Easy_APICALL EasyRTMP_InitMetadata(Easy_Handle handle, EASY_MEDIA_INFO_T*  pstruStreamInfo, Easy_U32 bufferKSize);
 	
-	/* Á¬½ÓRTMP·şÎñÆ÷ */
+	/* è¿æ¥RTMPæœåŠ¡å™¨ */
 	EasyRTMP_API Easy_Bool Easy_APICALL EasyRTMP_Connect(Easy_Handle handle, const char *url);
 
-	/* ÍÆËÍH264»òAACÁ÷ */
+	/* æ¨é€H264æˆ–AACæµ */
 	EasyRTMP_API Easy_U32 Easy_APICALL EasyRTMP_SendPacket(Easy_Handle handle, EASY_AV_Frame* frame);
 
-    /* »ñÈ¡»º³åÇø´óĞ¡ */
+    /* è·å–ç¼“å†²åŒºå¤§å° */
     EasyRTMP_API Easy_I32 Easy_APICALL EasyRTMP_GetBufInfo(Easy_Handle handle, int* usedSize, int* totalSize);
 
-	/* Í£Ö¹RTMPÍÆËÍ£¬ÊÍ·Å¾ä±ú */
+	/* åœæ­¢RTMPæ¨é€ï¼Œé‡Šæ”¾å¥æŸ„ */
 	EasyRTMP_API void Easy_APICALL EasyRTMP_Release(Easy_Handle handle);
 
 #ifdef __cplusplus
