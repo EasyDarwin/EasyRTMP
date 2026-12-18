@@ -31,31 +31,6 @@ public class AboutActivity extends AppCompatActivity implements Toolbar.OnMenuIt
         binding.mainToolbar.setNavigationIcon(R.drawable.com_back);
 
         binding.version.setText("EasyRTMP Android 推流器");
-//        binding.version.append("(");
-//
-//        SpannableString spannableString;
-//        if (EasyApplication.activeDays >= 9999) {
-//            spannableString = new SpannableString("激活码永久有效");
-//            spannableString.setSpan(new ForegroundColorSpan(getResources().getColor(R.color.colorGREEN)),
-//                    0,
-//                    spannableString.length(),
-//                    Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-//        } else if (EasyApplication.activeDays > 0) {
-//            spannableString = new SpannableString(String.format("激活码还剩%d天可用", EasyApplication.activeDays));
-//            spannableString.setSpan(new ForegroundColorSpan(getResources().getColor(R.color.colorYELLOW)),
-//                    0,
-//                    spannableString.length(),
-//                    Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-//        } else {
-//            spannableString = new SpannableString(String.format("激活码已过期(%d)", EasyApplication.activeDays));
-//            spannableString.setSpan(new ForegroundColorSpan(getResources().getColor(R.color.colorRED)),
-//                    0,
-//                    spannableString.length(),
-//                    Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-//        }
-//
-//        binding.version.append(spannableString);
-//        binding.version.append(")");
 //
 //        binding.serverTitle.setText("EasyDSS RTMP流媒体服务器：\n");
 //        binding.serverTitle.setMovementMethod(LinkMovementMethod.getInstance());

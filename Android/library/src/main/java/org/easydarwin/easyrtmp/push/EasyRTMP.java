@@ -39,8 +39,6 @@ public class EasyRTMP implements Pusher {
         this.RTMP_KEY = key;
     }
 
-    public native static int getActiveDays(Context context, String key);
-
     /**
      * 初始化
      *

@@ -12,14 +12,11 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-import static org.easydarwin.easyrtmp.push.EasyRTMP.getActiveDays;
-
 public class EasyApplication extends Application {
 
     public static final String CHANNEL_CAMERA = "camera";
 
     private static EasyApplication mApplication;
-    public static int activeDays = 9999;
 
     public static EasyApplication getEasyApplication() {
         return mApplication;
@@ -51,8 +48,6 @@ public class EasyApplication extends Application {
                 e.printStackTrace();
             }
         }
-
-//        activeDays = getActiveDays(this,BuildConfig.RTMP_KEY);
 
         // Create the NotificationChannel, but only on API 26+ because
         // the NotificationChannel class is new and not in the support library
