@@ -6,7 +6,7 @@ EasyRTMP是[EasyDarwin流媒体音视频技术社区](https://www.easydarwin.org
 
 - Windows编译方法：
   
-        Visual Studio打开sln
+        Visual Studio打开sln（命令行示例: Win/CLI/easyrtmp_demo.vcxproj，图形界面示例: Win/GUI/Src/EasyRTMP_Demo.sln）
 
 - Linux编译方法：
   
@@ -19,13 +19,17 @@ EasyRTMP是[EasyDarwin流媒体音视频技术社区](https://www.easydarwin.org
 
 ## 调用示例
 
-- EasyRTMP Windows：读取文件或者网络流，推送到RTMP服务器
+- EasyRTMP Windows CLI：读取文件或者网络流，推送到RTMP服务器（源码与程序见 [Win/CLI](Win/CLI/README.md)）
   
         //-m: 拉流模式，TCP或者UDP
         //-d: 输入源地址，流地址或者文件地址
         //-s: 输出方式，rtmp代表RTMP推流出去
         //-f: 输出地址，RTMP推流地址
         ./easyrtmp_demo.exe -m tcp -d rtsp://192.168.1.100/ch1 -s rtmp -f rtmp://127.0.0.1:10035/hls/ch1 -t 30
+
+- EasyRTMP Windows GUI：图形界面选择视频源（本地文件/网络串流），实时预览并推流到RTMP服务器（源码与程序见 [Win/GUI](Win/GUI/README.md)）
+
+        Win/GUI/Bin/EasyRTMP_Demo.exe
 
 - EasyRTMP Android：支持前/后摄像头直播、安卓屏幕直播
   

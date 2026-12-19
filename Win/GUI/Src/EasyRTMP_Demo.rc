@@ -1,0 +1,104 @@
+#pragma code_page(65001)
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#ifndef APSTUDIO_INVOKED
+#include "winres.h"
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON                    "res\\EasyRTMP_Demo.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "EasyDarwin.ORG"
+            VALUE "FileDescription", "EasyRTMP推流演示"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "EasyRTMP_Demo.exe"
+            VALUE "LegalCopyright", "Copyright (C) 2013-2026 EasyDarwin.ORG"
+            VALUE "OriginalFilename", "EasyRTMP_Demo.exe"
+            VALUE "ProductName", "EasyRTMP推流演示"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 300, 200
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于 EasyRTMP推流演示"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "EasyRTMP推流演示",IDC_ABOUT_TITLE,14,12,200,16
+    LTEXT           "版本 v1.0.0.1",IDC_ABOUT_VERSION,14,31,200,12
+    LTEXT           "基于 EasyRTMP (libeasyrtmp) 的 Windows 推流演示程序。",IDC_ABOUT_DESC,14,50,272,12
+    LTEXT           "EasyDarwin 社区是一个专注流媒体音视频技术的开源社区，长期维护 EasyDarwin 流媒体服务器、EasyRTMP、EasyGBD、EasyStreamClient 等开源项目，提供 RTSP / RTMP / GB28181 / WebRTC 等协议的音视频采集、转码、推流与播放组件，欢迎开发者交流与贡献。",IDC_ABOUT_DESC2,14,66,272,40
+    LTEXT           "官方网站:",IDC_ABOUT_SITE_LABEL,14,116,52,12
+    LTEXT           "http://www.easydarwin.org",IDC_ABOUT_SITE,70,116,216,12
+    LTEXT           "开源仓库:",IDC_ABOUT_GITHUB_LABEL,14,132,52,12
+    LTEXT           "https://github.com/EasyDarwin",IDC_ABOUT_GITHUB,70,132,216,12
+    LTEXT           "微信公众号:",IDC_ABOUT_WECHAT_LABEL,14,148,52,12
+    LTEXT           "EasyDarwin",IDC_ABOUT_WECHAT,70,148,216,12
+    LTEXT           "Copyright (C) 2013-2026 EasyDarwin.ORG. All rights reserved.",IDC_ABOUT_COPYRIGHT,14,172,272,12
+    DEFPUSHBUTTON   "确定",IDOK,116,180,68,16,WS_GROUP
+END
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Manifest
+//
+
+1                       24                      "EasyRTMP_Demo.manifest"
+

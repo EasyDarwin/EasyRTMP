@@ -1,0 +1,11 @@
+# Visual Studio 生成目录与中间文件
+.vs/
+Win/GUI/Src/obj/
+Win/CLI/x64/
+Win/CLI/Debug/
+Win/CLI/Release/
+Win/CLI/obj/
+
+# GUI Demo 运行时生成的配置文件
+Win/GUI/Bin/EasyRTMP_Demo.ini
+/.workbuddy-ai
