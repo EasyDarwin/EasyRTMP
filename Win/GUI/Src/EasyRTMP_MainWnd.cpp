@@ -493,7 +493,7 @@ bool CEasyRTMPDemoWnd::CreateControls()
 		0, 0, 10, 10, m_hwnd, (HMENU)(INT_PTR)IDC_STATIC_SOURCE_LABEL, m_hInst, NULL);
 	SendMessageW(hLblSource, WM_SETFONT, (WPARAM)m_hFontUI, TRUE);
 
-	m_hEditSource = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL,
+	m_hEditSource = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_CLIPSIBLINGS | ES_AUTOHSCROLL,
 		0, 0, 10, 10, m_hwnd, (HMENU)(INT_PTR)IDC_EDIT_SOURCE_URL, m_hInst, NULL);
 	SendMessageW(m_hEditSource, WM_SETFONT, (WPARAM)m_hFontUI, TRUE);
 
@@ -645,6 +645,8 @@ void CEasyRTMPDemoWnd::Layout()
 	// "浏览..."按钮内嵌在输入框右端, 以免缩短输入框
 	MoveWindow(m_hEditSource, rx, ry + Dp(163), rw, Dp(26), TRUE);
 	MoveWindow(m_hBtnBrowse, rx + rw - browseW - Dp(3), ry + Dp(165), browseW, Dp(22), TRUE);
+	// "浏览..."按钮内嵌在输入框右端, 保持在输入框之上, 避免被输入框重绘覆盖
+	SetWindowPos(m_hBtnBrowse, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 	SendMessageW(m_hEditSource, EM_SETMARGINS, EC_RIGHTMARGIN, MAKELPARAM(0, browseW + Dp(6)));
 
 	int half = (rw - Dp(10)) / 2;
@@ -861,6 +863,12 @@ void CEasyRTMPDemoWnd::UpdateSourceTypeUi()
 	ShowWindow(GetDlgItem(m_hwnd, IDC_STATIC_SOURCE_LABEL), showSource);
 	ShowWindow(m_hEditSource, showSource);
 	ShowWindow(m_hBtnBrowse, localFile ? SW_SHOW : SW_HIDE);
+	// "浏览..."按钮与输入框右端重叠, 必须置于输入框之上:
+	// 否则输入框获得焦点重绘(如显示焦点下划线)时会盖住按钮, 导致按钮"消失"
+	if (localFile)
+	{
+		SetWindowPos(m_hBtnBrowse, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+	}
 	// 内嵌"浏览..."按钮时输入框右侧留空; 按钮隐藏后取消留白
 	SendMessageW(m_hEditSource, EM_SETMARGINS, EC_RIGHTMARGIN,
 		MAKELPARAM(0, localFile ? Dp(70) : 0));
