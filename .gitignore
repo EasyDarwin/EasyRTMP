@@ -9,3 +9,4 @@ Win/CLI/obj/
 # GUI Demo 运行时生成的配置文件
 Win/GUI/Bin/EasyRTMP_Demo.ini
 /.workbuddy-ai
+*.log
